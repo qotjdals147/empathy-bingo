@@ -336,10 +336,11 @@
 
   function shareCard() {
     var fonts = [];
+    var sample = '가나다라마바사아자차카타파하 술버릇 연애 흑역사 직장인 생존 빙고 0123456789';
     try {
-      fonts.push(document.fonts.load('400 100px "Black Han Sans"'));
-      fonts.push(document.fonts.load('800 40px "Gothic A1"'));
-      fonts.push(document.fonts.load('400 40px "Gothic A1"'));
+      fonts.push(document.fonts.load('400 100px "Black Han Sans"', sample));
+      fonts.push(document.fonts.load('800 40px "Gothic A1"', sample));
+      fonts.push(document.fonts.load('400 40px "Gothic A1"', sample));
     } catch (e) {}
     Promise.all(fonts).catch(function () {}).then(function () {
       return canvasBlob(makeCard());
