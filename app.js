@@ -324,6 +324,16 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
 
+  /* 파일 공유 시트는 손가락으로 쓰는 기기에서만 쓴다.
+     PC 브라우저는 canShare가 true여도 공유 창이 뜨지 않고 멈추는 경우가 있어 다운로드로 보낸다. */
+  function canShareFiles(file) {
+    if (!navigator.canShare || !navigator.share) return false;
+    try {
+      if (!navigator.canShare({ files: [file] })) return false;
+    } catch (e) { return false; }
+    return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+
   function shareCard() {
     var fonts = [];
     try {
@@ -338,7 +348,7 @@
       var t = theme();
       var file = new File([blob], 'bingo-' + t.key.toLowerCase() + '.png', { type: 'image/png' });
       var text = summary();
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      if (canShareFiles(file)) {
         return navigator.share({ files: [file], title: '5×5 공감 빙고', text: text }).then(function () {
           toast('공유 창을 열었어요');
         }).catch(function (err) {
