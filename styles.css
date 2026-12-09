@@ -1,0 +1,168 @@
+/* 5×5 공감 빙고 — 앱팩 스낵 시리즈 */
+:root{
+  --bg:#FFFBF2; --paper:#FFFDF8; --ink:#221A12; --sub:#7C6A5A; --line:#E8DCCB;
+  --accent:#B45309; --accent-soft:#FEF3C7; --accent-ink:#FFFFFF;
+  --chip:#F6EEDF; --shadow:0 10px 34px rgba(90,60,20,.10);
+  --radius:20px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171310; --paper:#211B16; --ink:#F6EEE3; --sub:#B7A697; --line:#3B3026;
+    --accent:#F0B36B; --accent-soft:#3A2A18; --accent-ink:#2A1705;
+    --chip:#2C241C; --shadow:0 10px 34px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:64px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  background-image:radial-gradient(120% 55% at 50% -10%, var(--accent-soft) 0%, transparent 55%);
+  background-repeat:no-repeat;
+}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:12px;top:12px}
+
+/* 상단 바 */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 16px; padding-top:calc(10px + env(safe-area-inset-top,0px));
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); font-size:14px;
+}
+.topbar .back,.topbar .sibling{
+  display:inline-flex; align-items:center; min-height:36px; padding:0 10px;
+  border:1.5px solid var(--line); border-radius:999px; text-decoration:none; font-weight:700;
+  background:var(--paper); white-space:nowrap;
+}
+.topbar .sibling{margin-left:auto}
+.topbar .brand{font-weight:800; color:var(--sub)}
+
+.wrap{max-width:660px; margin:0 auto; padding:22px 16px 10px}
+h1{
+  font-family:"Black Han Sans","Gothic A1",sans-serif; font-weight:400;
+  font-size:clamp(2.2rem,10vw,3.2rem); line-height:1.02; letter-spacing:-.02em; margin:4px 0 10px;
+}
+.lede{color:var(--sub); margin:0 0 16px; font-size:15.5px}
+.lede b{color:var(--ink)}
+
+/* 테마 탭 */
+.themes{display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none; margin:0 -16px; padding-left:16px; padding-right:16px}
+.themes::-webkit-scrollbar{display:none}
+.theme-tab{
+  flex:0 0 auto; appearance:none; border:1.5px solid var(--line); background:var(--paper); color:var(--sub);
+  font:inherit; font-size:14px; font-weight:800; padding:9px 14px; min-height:42px; border-radius:999px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:7px;
+}
+.theme-tab i{width:9px; height:9px; border-radius:50%; background:var(--tcolor, var(--accent)); display:inline-block}
+.theme-tab[aria-selected="true"]{background:var(--tcolor, var(--accent)); border-color:var(--tcolor, var(--accent)); color:#fff}
+.theme-tab[aria-selected="true"] i{background:#fff}
+
+/* 보드 */
+.board{background:var(--paper); border:1.5px solid var(--line); border-radius:var(--radius); padding:12px 12px 16px; box-shadow:var(--shadow)}
+.board-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px}
+.board-title h2{margin:0; font-size:1.15rem; letter-spacing:-.01em}
+.board-sub{margin:2px 0 0; font-size:12px; color:var(--sub)}
+.counts{display:flex; gap:10px; align-items:flex-end}
+.cnt{text-align:center; min-width:44px}
+.cnt b{display:block; font-family:"Black Han Sans",sans-serif; font-weight:400; font-size:1.5rem; line-height:1; color:var(--sub); font-variant-numeric:tabular-nums}
+.cnt span{font-size:10.5px; font-weight:700; color:var(--sub)}
+.cnt.main b{font-size:2.3rem; color:var(--accent)}
+.cnt.main span{color:var(--accent)}
+
+.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:5px}
+.cell{
+  appearance:none; border:1.5px solid var(--line); background:var(--bg); color:var(--ink);
+  border-radius:8px; min-height:100px; padding:6px 3px; cursor:pointer;
+  font:inherit; font-size:10.5px; font-weight:600; line-height:1.24; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:anywhere; display:flex; align-items:center; justify-content:center; text-align:center;
+  position:relative; transition:background .12s ease, border-color .12s ease, transform .12s ease;
+  touch-action:manipulation;
+}
+.cell:active{transform:scale(.97)}
+.cell[aria-pressed="true"]{
+  background:var(--accent-soft); border-color:var(--accent); color:var(--ink); font-weight:800;
+}
+.cell[aria-pressed="true"]::after{
+  content:"✓"; position:absolute; top:2px; right:4px; font-size:9px; font-weight:800; color:var(--accent);
+}
+.cell.in-line{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset}
+.cell.in-line[aria-pressed="true"]{background:color-mix(in srgb, var(--accent) 22%, var(--paper))}
+
+.grade{
+  margin:14px 0 0; padding:11px 13px; border-radius:12px; background:var(--bg); border:1.5px dashed var(--line);
+  font-size:13.5px; font-weight:700; color:var(--sub); text-align:center; word-break:keep-all;
+}
+.grade.on{border-style:solid; border-color:var(--accent); color:var(--ink); background:var(--accent-soft)}
+
+.actions{margin-top:14px}
+.big-btn{
+  appearance:none; border:0; background:var(--accent); color:var(--accent-ink);
+  font:inherit; font-size:17px; font-weight:800; width:100%; padding:15px 24px; border-radius:16px;
+  cursor:pointer; min-height:56px; letter-spacing:-.01em;
+}
+.big-btn:active{transform:translateY(1px)}
+.sub-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}
+.ghost-btn{
+  appearance:none; flex:1 1 auto; border:1.5px solid var(--line); background:var(--bg); color:var(--ink);
+  font:inherit; font-size:13.5px; font-weight:800; padding:11px 12px; border-radius:12px; cursor:pointer; min-height:46px;
+}
+.hint{margin:10px 0 0; font-size:12px; color:var(--sub); text-align:center}
+
+/* 광고 */
+.ad{position:relative; margin:18px 0; padding:10px; border:1px dashed var(--line); border-radius:12px; background:var(--paper); text-align:center; overflow:hidden}
+.ad-label{position:absolute; top:6px; left:8px; font-size:10px; letter-spacing:.1em; color:var(--sub); opacity:.7}
+.ad ins{min-height:90px}
+
+/* 본문 */
+.prose{margin:26px 0 0}
+.prose h2{font-size:1.12rem; margin:26px 0 10px; letter-spacing:-.01em}
+.prose p{margin:0 0 10px; font-size:15px; color:var(--sub); word-break:keep-all}
+.prose li{font-size:15px; color:var(--sub); margin-bottom:6px; word-break:keep-all}
+.prose b,.prose strong{color:var(--ink)}
+.prose .small{font-size:13.5px}
+details{border-bottom:1px solid var(--line); padding:12px 0}
+summary{font-weight:800; font-size:15px; cursor:pointer; list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q."; color:var(--accent); font-weight:800; margin-right:6px}
+details p{margin:8px 0 0; font-size:14.5px; color:var(--sub)}
+
+/* 전체 문장 */
+.sentences-wrap h3{display:flex; align-items:center; gap:8px; font-size:14px; margin:18px 0 8px}
+.sentences-wrap h3 span{font-size:12px; font-weight:800; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px}
+.sentences{margin:0; padding-left:22px; columns:1}
+.sentences li{font-size:13.5px; color:var(--sub); margin-bottom:5px; word-break:keep-all}
+
+/* 푸터 */
+.foot{margin:34px 0 0; padding:22px 16px 30px; border-top:1px solid var(--line); text-align:center}
+.foot nav{display:flex; flex-wrap:wrap; gap:8px 14px; justify-content:center; margin-bottom:12px}
+.foot a{font-size:13px; color:var(--sub); text-decoration:none; border-bottom:1px solid transparent}
+.foot a:hover{border-bottom-color:var(--sub)}
+.foot p{margin:0; font-size:12px; color:var(--sub); opacity:.85}
+
+/* 토스트 */
+.toast{
+  position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,14px);
+  background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700;
+  padding:11px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:all .2s ease; z-index:60;
+  max-width:90vw; text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* PC */
+@media (min-width:620px){
+  .grid{gap:7px}
+  .cell{min-height:104px; font-size:11.5px; border-radius:11px}
+  .sentences{columns:2; column-gap:26px}
+}
+@media (min-width:760px){
+  .wrap{max-width:720px; padding-top:30px}
+  .cell{font-size:12.5px; min-height:112px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
