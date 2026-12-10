@@ -1,9 +1,9 @@
 # 5×5 공감 빙고 (empathy-bingo)
 
-앱팩(AppPack) 스낵 시리즈 — 술버릇·연애 흑역사·직장인 생존 세 테마의 5×5 공감 빙고판 웹앱입니다.
+앱팩(AppFac) 스낵 시리즈 — 술버릇·연애 흑역사·직장인 생존 세 테마의 5×5 공감 빙고판 웹앱입니다.
 
 - 배포: https://empathy-bingo.pages.dev (Cloudflare Pages, 앱팩 공용 계정)
-- 포탈: https://apppack.pages.dev
+- 포탈: https://appfac.pages.dev
 - 자매 앱: https://snack-speed-quiz.pages.dev · https://office-debate.pages.dev
 
 ## 기능
